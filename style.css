@@ -8147,6 +8147,38 @@ a.pricing-modern-card {
     transform: translateY(-1px);
 }
 
+.work-video-mute-btn {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 10, 10, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ccff00;
+    border: 1px solid rgba(204, 255, 0, 0.35);
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    z-index: 2;
+    touch-action: manipulation;
+}
+
+.work-video-mute-btn:hover {
+    background: rgba(204, 255, 0, 0.15);
+    border-color: rgba(204, 255, 0, 0.65);
+    transform: translateY(-1px);
+}
+
+.work-video-mute-btn.muted {
+    color: #a1a1aa;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
 .work-video-badge {
     position: absolute;
     top: 14px;
@@ -8217,6 +8249,13 @@ a.pricing-modern-card {
         left: 12px;
         padding: 7px 13px;
         font-size: 0.78rem;
+        touch-action: manipulation;
+    }
+    .work-video-mute-btn {
+        bottom: 12px;
+        right: 12px;
+        width: 34px;
+        height: 34px;
     }
     .work-card-btns {
         flex-direction: column;

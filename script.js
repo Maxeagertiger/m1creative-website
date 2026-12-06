@@ -1501,16 +1501,34 @@ function initLogoLoop() {
 
 // ======= INIT =======
 
-// ─── VIDEO CARD PLAY/PAUSE ────────────────────────────────────────────────────
+// ─── VIDEO CARD PLAY/PAUSE & SOUND ────────────────────────────────────────────
 function initVideoCards() {
     const playSVG = '<polygon points="5,3 19,12 5,21"/>';
     const pauseSVG = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+    const soundOnSVG = '<polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+    const soundOffSVG = '<polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><line x1="23" y1="9" x2="17" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="17" y1="9" x2="23" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+
+    function setPlayButtonState(btn, isPlaying) {
+        if (!btn) return;
+        var label = btn.querySelector('.play-label');
+        var svgIcon = btn.querySelector('svg');
+        if (label) label.textContent = isPlaying ? 'Pause' : 'Play';
+        if (svgIcon) svgIcon.innerHTML = isPlaying ? pauseSVG : playSVG;
+        btn.classList.toggle('playing', isPlaying);
+        btn.setAttribute('aria-label', isPlaying ? 'Pause video' : 'Play video');
+    }
+
+    function setMuteButtonState(muteBtn, isMuted) {
+        if (!muteBtn) return;
+        muteBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">' + (isMuted ? soundOffSVG : soundOnSVG) + '</svg>';
+        muteBtn.classList.toggle('muted', isMuted);
+        muteBtn.setAttribute('aria-label', isMuted ? 'Unmute video' : 'Mute video');
+        muteBtn.setAttribute('title', isMuted ? 'Unmute' : 'Mute');
+    }
 
     document.querySelectorAll('.work-video-frame').forEach(function(frame) {
         var video = frame.querySelector('video');
         var btn = frame.querySelector('.work-video-play-btn');
-        var label = btn ? btn.querySelector('.play-label') : null;
-        var svgIcon = btn ? btn.querySelector('svg') : null;
 
         if (!video || !btn) {
             // For static preview image cards, clicking frame launches project
@@ -1526,47 +1544,102 @@ function initVideoCards() {
             return;
         }
 
-        btn.addEventListener('click', function(e) {
-            e.stopPropagation();
+        // Ensure inline playback and unmuted audio by default on mobile & desktop
+        video.playsInline = true;
+        video.setAttribute('playsinline', '');
+        video.setAttribute('webkit-playsinline', '');
+        video.muted = false;
+        video.volume = 1;
+
+        var muteBtn = frame.querySelector('.work-video-mute-btn');
+        if (!muteBtn) {
+            muteBtn = document.createElement('button');
+            muteBtn.type = 'button';
+            muteBtn.className = 'work-video-mute-btn';
+            frame.appendChild(muteBtn);
+        }
+        setMuteButtonState(muteBtn, video.muted);
+
+        function togglePlay() {
             if (video.paused) {
                 // Pause all other videos first
-                document.querySelectorAll('.work-video').forEach(function(v) {
+                document.querySelectorAll('video.work-video').forEach(function(v) {
                     if (v !== video && !v.paused) {
                         v.pause();
                         var otherFrame = v.closest('.work-video-frame');
                         var otherBtn = otherFrame ? otherFrame.querySelector('.work-video-play-btn') : null;
-                        if (otherBtn) {
-                            var otherLabel = otherBtn.querySelector('.play-label');
-                            var otherSvg = otherBtn.querySelector('svg');
-                            if (otherLabel) otherLabel.textContent = 'Play';
-                            if (otherSvg) otherSvg.innerHTML = playSVG;
-                            otherBtn.classList.remove('playing');
-                        }
+                        setPlayButtonState(otherBtn, false);
                     }
                 });
-                video.play();
-                if (label) label.textContent = 'Pause';
-                if (svgIcon) svgIcon.innerHTML = pauseSVG;
-                btn.classList.add('playing');
+
+                // Keep user's mute preference, defaulting to sound on
+                if (!muteBtn.dataset.userMuted) {
+                    video.muted = false;
+                }
+                video.volume = 1;
+                setMuteButtonState(muteBtn, video.muted);
+
+                var playPromise = video.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(function() {
+                        setPlayButtonState(btn, true);
+                    }).catch(function() {
+                        // Fallback if browser blocks unmuted playback
+                        video.muted = true;
+                        setMuteButtonState(muteBtn, true);
+                        video.play().then(function() {
+                            setPlayButtonState(btn, true);
+                        }).catch(function() {
+                            setPlayButtonState(btn, false);
+                        });
+                    });
+                } else {
+                    setPlayButtonState(btn, true);
+                }
             } else {
                 video.pause();
-                if (label) label.textContent = 'Play';
-                if (svgIcon) svgIcon.innerHTML = playSVG;
-                btn.classList.remove('playing');
+                setPlayButtonState(btn, false);
+            }
+        }
+
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            togglePlay();
+        });
+
+        muteBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            video.muted = !video.muted;
+            if (!video.muted) {
+                video.volume = 1;
+                delete muteBtn.dataset.userMuted;
+            } else {
+                muteBtn.dataset.userMuted = 'true';
+            }
+            setMuteButtonState(muteBtn, video.muted);
+        });
+
+        // Click anywhere on the video frame also toggles play/pause directly in user gesture
+        frame.addEventListener('click', function(e) {
+            if (e.target !== btn && !btn.contains(e.target) && e.target !== muteBtn && !muteBtn.contains(e.target)) {
+                togglePlay();
             }
         });
 
-        // Click anywhere on the video frame also toggles play/pause
-        frame.addEventListener('click', function(e) {
-            if (e.target !== btn && !btn.contains(e.target)) {
-                btn.click();
-            }
+        video.addEventListener('play', function() {
+            setPlayButtonState(btn, true);
+        });
+
+        video.addEventListener('pause', function() {
+            setPlayButtonState(btn, false);
         });
 
         video.addEventListener('ended', function() {
-            if (label) label.textContent = 'Play';
-            if (svgIcon) svgIcon.innerHTML = playSVG;
-            btn.classList.remove('playing');
+            setPlayButtonState(btn, false);
+        });
+
+        video.addEventListener('volumechange', function() {
+            setMuteButtonState(muteBtn, video.muted);
         });
     });
 }
