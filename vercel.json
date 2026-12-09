@@ -4,5 +4,26 @@
       "memory": 128,
       "maxDuration": 10
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/track/:token",
+      "destination": "/track.html?id=:token"
+    },
+    {
+      "source": "/admin-m1c7x9k4",
+      "destination": "/admin-m1c7x9k4.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(track|track.html|admin-m1c7x9k4|admin-m1c7x9k4.html|api/tracker.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Tracker | M1CREATIVE.</title>
+    <meta name="robots" content="noindex, nofollow, noarchive">
+
+    <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+    <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
+    <meta name="theme-color" content="#000000">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/tracker.css">
+</head>
+<body>
+
+    <nav class="m1-nav" id="m1Nav">
+        <div class="m1-nav-inner">
+            <a href="/index.html" class="m1-logo" aria-label="M1CREATIVE Home">M1CREATIVE<span class="dot">.</span></a>
+            <div class="m1-nav-links">
+                <a href="/services.html">Services</a>
+                <a href="/work.html">Work</a>
+                <a href="/pricing.html">Pricing</a>
+                <a href="/about.html">About</a>
+                <a href="/faq.html">FAQ</a>
+            </div>
+            <a href="/contact.html" class="btn-primary m1-nav-cta">Book a call</a>
+            <button type="button" class="m1-hamburger" id="m1Hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="m1-hamburger-label">MENU</span>
+                <span class="m1-hamburger-bars">
+                    <span></span>
+                    <span></span>
+                </span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="m1-mobile-menu" id="m1MobileMenu">
+        <a href="/index.html" class="m1-mobile-link home-active">Home</a>
+        <a href="/services.html" class="m1-mobile-link">Services</a>
+        <a href="/work.html" class="m1-mobile-link">Work</a>
+        <a href="/pricing.html" class="m1-mobile-link">Pricing</a>
+        <a href="/about.html" class="m1-mobile-link">About</a>
+        <a href="/faq.html" class="m1-mobile-link">FAQ</a>
+        <a href="/contact.html" class="btn-primary">Book a call</a>
+    </div>
+
+    <main class="tracker-main admin-wide">
+        <!-- Session Checking -->
+        <section id="adminChecking" class="card state-card">
+            <div class="spinner" aria-hidden="true"></div>
+            <h2>Checking session<span class="accent-serif">.</span></h2>
+        </section>
+
+        <!-- Login View -->
+        <section id="loginView" class="admin-login-wrap hidden">
+            <div class="card">
+                <span class="eyebrow">M1CREATIVE ADMIN</span>
+                <h1 class="headline" style="font-size:clamp(1.8rem,4vw,2.4rem);">Client <em class="accent-serif">Tracker.</em></h1>
+                <p class="muted" style="margin:8px 0 20px;font-size:14px;">Sign in with your Supabase admin account to manage client progress.</p>
+
+                <div id="loginError" class="msg-banner error"></div>
+
+                <form id="loginForm">
+                    <div class="field-group">
+                        <label class="field-label" for="loginEmail">Email</label>
+                        <input class="input" id="loginEmail" type="email" autocomplete="email" required placeholder="create@m1creativeweb.co.za">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="loginPassword">Password</label>
+                        <input class="input" id="loginPassword" type="password" autocomplete="current-password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" id="loginSubmitBtn" class="btn-primary" style="width:100%;">Sign in</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard View -->
+        <section id="dashboardView" class="hidden">
+            <div class="admin-toolbar">
+                <div>
+                    <span class="eyebrow" style="margin-bottom:4px;">ADMIN DASHBOARD</span>
+                    <h1 class="headline" style="font-size:clamp(1.7rem,4vw,2.4rem);">Client <em class="accent-serif">Progress.</em></h1>
+                </div>
+                <div class="btn-row">
+                    <button type="button" id="openNewClientBtn" class="btn-lime">+ Add client</button>
+                    <button type="button" id="logoutBtn" class="btn-secondary">Log out</button>
+                </div>
+            </div>
+
+            <div id="dashBanner" class="msg-banner"></div>
+
+            <!-- Add Client Card -->
+            <div id="newClientCard" class="card hidden" style="margin-bottom:18px;">
+                <div class="header-top-row">
+                    <div class="card-label" style="margin-bottom:0;">NEW CLIENT</div>
+                    <button type="button" id="closeNewClientBtn" class="btn-secondary" style="padding:6px 14px;font-size:12px;">Close</button>
+                </div>
+
+                <form id="newClientForm">
+                    <div class="field-group">
+                        <label class="field-label" for="newFirstName">First Name</label>
+                        <input class="input" id="newFirstName" type="text" required placeholder="e.g. Sarah">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="newBusinessName">Business Name</label>
+                        <input class="input" id="newBusinessName" type="text" required placeholder="e.g. Elavea Beauty Lounge">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="newPackage">Package</label>
+                        <select class="select" id="newPackage" required>
+                            <option value="Bronze">Bronze</option>
+                            <option value="Silver" selected>Silver</option>
+                            <option value="Gold">Gold</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="createClientBtn" class="btn-primary" style="width:100%;">Create client &amp; generate link</button>
+                </form>
+
+                <!-- Created Link Box -->
+                <div id="createdLinkPanel" class="hidden" style="margin-top:18px;padding-top:18px;border-top:1px solid var(--border);">
+                    <div class="card-label">PRIVATE TRACKING LINK READY</div>
+                    <div class="link-box" id="createdLinkText"></div>
+                    <div class="btn-row">
+                        <button type="button" id="copyCreatedLinkBtn" class="btn-primary">Copy link</button>
+                        <a id="waCreatedLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-lime">Send on WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client Editor Card (opened when tapping a client) -->
+            <div id="editClientCard" class="card hidden" style="margin-bottom:18px;">
+                <div class="header-top-row">
+                    <div>
+                        <span class="eyebrow" style="margin-bottom:4px;" id="editClientPkg">Package</span>
+                        <h2 style="font-size:22px;font-weight:700;letter-spacing:-0.02em;" id="editClientTitle">Client</h2>
+                        <p class="muted" style="font-size:13px;" id="editClientSub"></p>
+                    </div>
+                    <button type="button" id="closeEditBtn" class="btn-secondary" style="padding:8px 16px;font-size:13px;">&larr; Back</button>
+                </div>
+
+                <div class="link-box" id="editClientLink"></div>
+                <div class="btn-row" style="margin-bottom:20px;">
+                    <button type="button" id="copyEditLinkBtn" class="btn-secondary" style="padding:8px 16px;font-size:13px;">Copy link</button>
+                    <a id="waEditLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:8px 16px;font-size:13px;">Send on WhatsApp</a>
+                    <a id="openClientPageBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:8px 16px;font-size:13px;">Preview</a>
+                </div>
+
+                <div class="card-label">TAP STAGES TO CYCLE (TODO &rarr; ACTIVE &rarr; DONE)</div>
+                <div class="stage-tap-grid" id="stageTapGrid"></div>
+
+                <div class="field-group">
+                    <label class="field-label" for="editCurrentNote">Current Update Note (saves to timeline if changed)</label>
+                    <textarea class="textarea" id="editCurrentNote" placeholder="e.g. Homepage design approved! Moving into development now."></textarea>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="editNeeds">What We Need From Client (leave empty to hide card)</label>
+                    <textarea class="textarea" id="editNeeds" style="min-height:74px;" placeholder="e.g. Please send your high-res logo and 3 team photos on WhatsApp."></textarea>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="editLaunchDate">Estimated Launch Date (optional)</label>
+                    <div class="btn-row" style="align-items:center;">
+                        <input class="input" id="editLaunchDate" type="date" style="flex:1;min-width:180px;">
+                        <button type="button" id="clearLaunchDateBtn" class="btn-secondary" style="padding:11px 16px;">Clear</button>
+                    </div>
+                </div>
+
+                <button type="button" id="saveClientBtn" class="btn-primary" style="width:100%;margin-top:4px;padding:14px 22px;font-size:15px;">Save changes</button>
+
+                <div class="btn-row" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);justify-content:space-between;">
+                    <button type="button" id="archiveClientBtn" class="btn-secondary">Archive client</button>
+                    <button type="button" id="deleteClientBtn" class="btn-danger">Delete client</button>
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="admin-toolbar" style="margin-bottom:14px;">
+                <div class="admin-tabs" role="tablist">
+                    <button type="button" class="admin-tab active" data-filter="active">Active (<span id="countActive">0</span>)</button>
+                    <button type="button" class="admin-tab" data-filter="archived">Archived (<span id="countArchived">0</span>)</button>
+                </div>
+                <button type="button" id="refreshClientsBtn" class="btn-secondary" style="padding:8px 14px;font-size:13px;">Refresh</button>
+            </div>
+
+            <!-- Client List -->
+            <div id="clientGrid" class="client-grid"></div>
+            <div id="emptyClientsState" class="card state-card hidden" style="padding:36px 20px;">
+                <p style="margin-bottom:0;">No clients in this view yet. Tap <strong>+ Add client</strong> above to create one.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="tracker-footer">
+        M1CREATIVE. &copy; 2026 &middot; <a href="mailto:create@m1creativeweb.co.za">create@m1creativeweb.co.za</a> &middot; <a href="tel:+27720733092">072 073 3092</a>
+    </footer>
+
+    <script src="/admin.js"></script>
+</body>
+</html>

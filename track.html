@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Progress | M1CREATIVE.</title>
+    <meta name="robots" content="noindex, nofollow, noarchive">
+
+    <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+    <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
+    <meta name="theme-color" content="#000000">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/tracker.css">
+</head>
+<body>
+
+    <nav class="m1-nav" id="m1Nav">
+        <div class="m1-nav-inner">
+            <a href="/index.html" class="m1-logo" aria-label="M1CREATIVE Home">M1CREATIVE<span class="dot">.</span></a>
+            <div class="m1-nav-links">
+                <a href="/services.html">Services</a>
+                <a href="/work.html">Work</a>
+                <a href="/pricing.html">Pricing</a>
+                <a href="/about.html">About</a>
+                <a href="/faq.html">FAQ</a>
+            </div>
+            <a href="/contact.html" class="btn-primary m1-nav-cta">Book a call</a>
+            <button type="button" class="m1-hamburger" id="m1Hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="m1-hamburger-label">MENU</span>
+                <span class="m1-hamburger-bars">
+                    <span></span>
+                    <span></span>
+                </span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="m1-mobile-menu" id="m1MobileMenu">
+        <a href="/index.html" class="m1-mobile-link home-active">Home</a>
+        <a href="/services.html" class="m1-mobile-link">Services</a>
+        <a href="/work.html" class="m1-mobile-link">Work</a>
+        <a href="/pricing.html" class="m1-mobile-link">Pricing</a>
+        <a href="/about.html" class="m1-mobile-link">About</a>
+        <a href="/faq.html" class="m1-mobile-link">FAQ</a>
+        <a href="/contact.html" class="btn-primary">Book a call</a>
+    </div>
+
+    <main class="tracker-main">
+        <!-- Loading State -->
+        <section id="stateLoading" class="card state-card">
+            <div class="spinner" aria-hidden="true"></div>
+            <h2>Loading your project<span class="accent-serif">.</span></h2>
+            <p>Fetching your latest build milestones and updates.</p>
+        </section>
+
+        <!-- Not Found State -->
+        <section id="stateNotFound" class="card state-card hidden">
+            <span class="eyebrow">PRIVATE TRACKER</span>
+            <h2>Tracking link <em class="accent-serif">not found.</em></h2>
+            <p>This link may be incomplete or expired. Please check the link Michael sent you, or reach out on WhatsApp for a fresh link.</p>
+            <a href="https://wa.me/27720733092" target="_blank" rel="noopener noreferrer" class="btn-primary">Message on WhatsApp</a>
+        </section>
+
+        <!-- Error State -->
+        <section id="stateError" class="card state-card hidden">
+            <span class="eyebrow">CONNECTION ISSUE</span>
+            <h2>Unable to load <em class="accent-serif">right now.</em></h2>
+            <p id="errorMessage">Something went wrong while checking your project status. Please try again.</p>
+            <button type="button" id="retryBtn" class="btn-primary">Try again</button>
+        </section>
+
+        <!-- Tracker Content -->
+        <div id="trackerContent" class="hidden">
+            <section class="card">
+                <div class="header-top-row">
+                    <span class="eyebrow" style="margin-bottom:0;">LIVE PROJECT TRACKER</span>
+                    <span class="pkg-badge" id="pkgBadge">Package</span>
+                </div>
+                <h1 class="headline" id="businessHeadline">Your Website <em class="accent-serif">Build</em></h1>
+                <p class="muted" id="greetingText" style="margin-top:8px;font-size:15px;"></p>
+
+                <div class="progress-block">
+                    <div class="progress-meta">
+                        <span class="muted" style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;">Overall Progress</span>
+                        <span class="progress-pct" id="progressPct">0%</span>
+                    </div>
+                    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <div class="launch-pill hidden" id="launchPill">
+                    <span>Estimated Launch:</span>
+                    <strong id="launchDateText"></strong>
+                </div>
+            </section>
+
+            <!-- What we need from you (shown only when filled in) -->
+            <section class="card needs-card hidden" id="needsCard">
+                <div class="card-label">WHAT WE NEED FROM YOU</div>
+                <p class="note-text" id="needsText"></p>
+                <div style="margin-top:16px;">
+                    <a href="https://wa.me/27720733092" target="_blank" rel="noopener noreferrer" class="btn-lime">Message me on WhatsApp</a>
+                </div>
+            </section>
+
+            <!-- Latest Update -->
+            <section class="card">
+                <div class="card-label">LATEST UPDATE</div>
+                <p class="note-text" id="latestNoteText"></p>
+                <p class="note-date" id="latestNoteDate"></p>
+            </section>
+
+            <!-- Vertical Stages -->
+            <section class="card">
+                <div class="card-label">BUILD STAGES</div>
+                <ul class="stages-list" id="stagesList"></ul>
+            </section>
+
+            <!-- Recent Updates Timeline -->
+            <section class="card hidden" id="timelineCard">
+                <div class="card-label">RECENT UPDATES</div>
+                <ul class="timeline-list" id="timelineList"></ul>
+            </section>
+        </div>
+    </main>
+
+    <footer class="tracker-footer">
+        M1CREATIVE. &copy; 2026 &middot; <a href="mailto:create@m1creativeweb.co.za">create@m1creativeweb.co.za</a> &middot; <a href="tel:+27720733092">072 073 3092</a>
+    </footer>
+
+    <script src="/track.js"></script>
+</body>
+</html>
