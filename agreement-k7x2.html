@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M1CREATIVE. — Service Agreement</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='8' y='42' font-family='Arial' font-weight='700' font-size='28' fill='%23fff'%3EM1%3C/text%3E%3Ccircle cx='51' cy='39' r='4' fill='%23c8ff3c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000;
+    --panel: #0b0b0b;
+    --panel-border: rgba(255,255,255,0.10);
+    --green: #c8ff3c;
+    --green-dim: rgba(200,255,60,0.08);
+    --white: #f2f2f2;
+    --grey: #8f8f94;
+    --grey-dim: #5e5e5e;
+    --font-mark: 'Inter', sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-mono: 'Inter', sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--white);
+    font-family: var(--font-body);
+  }
+
+  body {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 80px 80px, 80px 80px;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    padding: 22px 20px 80px;
+  }
+
+  .wrap { width: 100%; max-width: 660px; }
+
+  .lockup { text-align: left; margin-bottom: 72px; }
+  .wordmark { font-family: var(--font-mark); font-weight: 600; font-size: 1.2rem; letter-spacing: 0.01em; white-space: nowrap; color: var(--white); line-height: 1; }
+  .wordmark .dot { color: var(--green); }
+  .badge {
+    display: block; margin: 56px 0 18px;
+    font-family: var(--font-mono); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.22em; color: var(--green);
+  }
+
+  h1 {
+    font-family: var(--font-mark);
+    font-weight: 700;
+    font-size: clamp(2.4rem, 11vw, 3.5rem);
+    text-align: left;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    margin: 0 0 20px;
+  }
+  h1 .accent { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--green); font-size: 1.1em; letter-spacing: 0; }
+
+  .subhead {
+    text-align: left; color: var(--grey); font-size: 1.02rem; line-height: 1.6;
+    margin-bottom: 36px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 22px;
+    padding: 22px 22px 24px;
+    margin-bottom: 16px;
+  }
+
+  .card-label {
+    font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--green); margin-bottom: 16px; font-weight: 700;
+  }
+
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label {
+    display: block; font-size: 0.72rem; color: var(--grey);
+    margin-bottom: 6px; letter-spacing: 0.3px;
+  }
+  .field input, .field textarea {
+    width: 100%; background: #050505; border: 1px solid var(--panel-border);
+    border-radius: 10px; padding: 11px 13px; color: var(--white);
+    font-family: var(--font-body); font-size: 0.92rem; outline: none;
+  }
+  .field input:focus, .field textarea:focus { border-color: var(--green); }
+  .field textarea { resize: vertical; min-height: 64px; line-height: 1.4; }
+  .field input:disabled, .field textarea:disabled {
+    opacity: 0.65; -webkit-text-fill-color: var(--white);
+  }
+
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .pkg-option {
+    background: #050505; border: 1px solid var(--panel-border); border-radius: 12px;
+    padding: 14px 8px; text-align: center; cursor: pointer; color: var(--white);
+    font-family: var(--font-body);
+  }
+  .pkg-option.selected { border-color: var(--green); background: var(--green-dim); }
+  .pkg-name { font-size: 0.86rem; font-weight: 700; color: var(--white); }
+  .pkg-sub { font-size: 0.64rem; color: var(--grey); margin: 2px 0 6px; line-height: 1.3; }
+  .pkg-price { font-size: 0.82rem; font-weight: 700; color: var(--green); }
+  .pkg-monthly { font-size: 0.62rem; color: var(--grey); margin-top: 2px; }
+  .plans-grid { grid-template-columns: 1fr; gap: 14px; }
+  .plan { display: block; width: 100%; text-align: center; padding: 26px 18px 20px; border-radius: 18px; position: relative; font-family: var(--font-body); }
+  .plan:disabled { opacity: 1; color: inherit; cursor: default; }
+  .plan-gold { border-color: rgba(200,255,60,0.45); box-shadow: 0 0 24px rgba(200,255,60,0.08); background: linear-gradient(180deg, rgba(200,255,60,0.06), #050505 40%); }
+  .plan.selected { border-color: var(--green); box-shadow: 0 0 0 2px var(--green); }
+  .plan-badge { font-family: var(--font-mono); display: inline-block; background: rgba(200,255,60,0.13); color: var(--green); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.18em; padding: 7px 14px; border-radius: 999px; margin-bottom: 14px; }
+  .plan-badge-dim { background: transparent; color: var(--grey); border: 1px solid var(--panel-border); }
+  .plan-tier { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; font-weight: 700; margin-bottom: 8px; color: var(--green); }
+  
+  
+  
+  .plan-name { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 2rem; color: var(--white); line-height: 1.1; margin-bottom: 14px; }
+  .plan-price { font-family: var(--font-mark); font-weight: 500; font-size: 2.6rem; color: var(--white); line-height: 1; }
+  .plan-price .cur { font-family: var(--font-body); font-size: 1.1rem; font-weight: 700; margin-right: 2px; }
+  .plan-setup { font-family: var(--font-body); font-size: 0.8rem; color: var(--grey); }
+  .plan-monthly { color: var(--green); font-weight: 700; font-size: 1rem; margin: 8px 0 16px; }
+  .plan-monthly span { color: var(--grey); font-weight: 500; }
+  .plan-time { display: inline-block; border: 1px solid var(--panel-border); border-radius: 999px; padding: 9px 16px; font-size: 0.8rem; font-weight: 600; color: var(--white); margin-bottom: 18px; }
+  .plan-feats { list-style: none; margin: 0 0 16px; padding: 0; text-align: left; }
+  .plan-feats li { position: relative; padding: 11px 4px 11px 28px; font-size: 0.8rem; line-height: 1.45; color: var(--grey); border-bottom: 1px solid rgba(200,255,60,0.08); }
+  .plan-feats li::before { content: "\2713"; position: absolute; left: 4px; top: 10px; color: var(--green); font-weight: 700; }
+  .plan-best { font-size: 0.74rem; font-style: italic; color: var(--grey-dim); line-height: 1.5; margin-bottom: 18px; }
+  .plan-cta { border: 1px solid var(--panel-border); border-radius: 999px; padding: 13px; font-weight: 700; font-size: 0.9rem; color: var(--white); }
+  .plan-gold .plan-cta { background: var(--green); color: #0a0a0a; border-color: var(--green); }
+  .plan .cta-on { display: none; }
+  .plan.selected .cta-off { display: none; }
+  .plan.selected .cta-on { display: inline; }
+  .plan.selected .plan-cta { background: var(--green); color: #0a0a0a; border-color: var(--green); }
+
+
+  .pages-grid { grid-template-columns: repeat(4, 1fr); }
+  .page-option { padding: 10px 4px; font-size: 0.74rem; font-weight: 600; }
+
+  .field select {
+    width: 100%; background: #050505; border: 1px solid var(--panel-border);
+    border-radius: 10px; padding: 11px 13px; color: var(--white);
+    font-family: var(--font-body); font-size: 0.92rem; outline: none;
+    appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238f948a' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center; background-size: 16px;
+  }
+  .field select:focus { border-color: var(--green); }
+  .field select:disabled { opacity: 0.65; }
+  .field select option { background: #0b0b0b; color: var(--white); }
+
+  .files-callout { background: var(--green-dim); border: 1px solid var(--green); border-radius: 14px; padding: 18px 16px; margin: 4px 0 16px; }
+  .files-callout-title { font-weight: 700; font-size: 0.98rem; color: var(--green); margin-bottom: 8px; }
+  .files-callout-text { font-size: 0.84rem; line-height: 1.55; color: var(--white); margin-bottom: 12px; }
+  .files-callout-text b { color: var(--green); }
+  .files-callout-link { display: block; background: #0a0a0a; border: 1px solid var(--panel-border); border-radius: 10px; padding: 13px 14px; margin-bottom: 8px; font-size: 0.88rem; font-weight: 600; color: var(--white); text-decoration: none; word-break: break-word; }
+  .files-callout-note { font-size: 0.76rem; line-height: 1.5; color: var(--grey); margin-top: 10px; }
+  .onboard-hint { font-size: 0.74rem; color: var(--grey-dim); line-height: 1.5; margin-top: 4px; }
+
+  .clause { margin-bottom: 20px; }
+  .clause:last-child { margin-bottom: 0; }
+  .clause h3 {
+    font-size: 0.88rem; margin: 0 0 6px; color: var(--white);
+    font-weight: 700;
+  }
+  .clause h3 span { color: var(--green); margin-right: 6px; }
+  .clause p {
+    margin: 0; font-size: 0.85rem; line-height: 1.65; color: var(--grey);
+  }
+  .clause .fill { color: var(--white); font-weight: 600; }
+
+  .checkline {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 0.82rem; color: var(--grey); line-height: 1.5;
+    margin: 18px 0 20px;
+  }
+  .checkline input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--green); flex: 0 0 auto; }
+
+  .sigblock { display: flex; flex-direction: column; gap: 16px; }
+  .sig-group label { display: block; font-size: 0.72rem; color: var(--grey); margin-bottom: 6px; }
+  .sig-group input {
+    width: 100%; background: #050505; border: 1px solid var(--panel-border);
+    border-radius: 10px; padding: 11px 13px; color: var(--white);
+    font-family: var(--font-body); font-size: 0.92rem; outline: none;
+  }
+
+  .pad-wrap {
+    border: 1px dashed var(--panel-border); border-radius: 12px;
+    background: #050505; position: relative; overflow: hidden;
+  }
+  canvas { display: block; width: 100%; height: 150px; touch-action: none; }
+  .pad-hint {
+    position: absolute; bottom: 8px; left: 12px; font-size: 0.7rem;
+    color: var(--grey-dim); pointer-events: none;
+  }
+  .pad-clear {
+    position: absolute; top: 8px; right: 10px; background: none; border: none;
+    color: var(--grey); font-size: 0.7rem; cursor: pointer; letter-spacing: 1px;
+  }
+
+  .btn {
+    display: flex; align-items: center; justify-content: center;
+    padding: 15px; border-radius: 999px; font-weight: 700;
+    font-size: 0.94rem; border: none; cursor: pointer; width: 100%;
+    font-family: var(--font-body);
+  }
+  .btn-primary { background: #fff; color: #000; box-shadow: 0 0 34px rgba(255,255,255,0.16); }
+  .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; }
+  .btn-secondary { background: #0f0f0f; color: var(--white); border: 1px solid #2a2a2a; margin-top: 10px; }
+
+  .signed-panel { display: none; text-align: center; }
+  .signed-panel.show { display: block; }
+  .form-panel.hide { display: none; }
+
+  .check-icon {
+    width: 46px; height: 46px; border-radius: 50%; background: var(--green-dim);
+    border: 1px solid var(--panel-border); display: flex; align-items: center;
+    justify-content: center; margin: 0 auto 14px;
+  }
+  .check-icon svg { width: 22px; height: 22px; stroke: var(--green); fill: none; stroke-width: 2.2; }
+
+  .signed-title { font-family: var(--font-serif); font-style: italic; color: var(--green); font-size: 2rem; margin-bottom: 6px; }
+  .signed-sub { color: var(--grey); font-size: 0.85rem; margin-bottom: 22px; }
+
+  .sig-preview { background: #050505; border: 1px solid var(--panel-border); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+  .sig-preview img { max-width: 220px; max-height: 90px; }
+  .sig-meta { font-size: 0.78rem; color: var(--grey); margin-top: 8px; }
+
+  .actions { display: flex; flex-direction: column; gap: 10px; }
+
+  .next-steps { display: flex; flex-direction: column; gap: 16px; text-align: left; }
+  .step {
+    display: flex; gap: 12px; background: #050505;
+    border: 1px solid var(--panel-border); border-radius: 14px; padding: 16px;
+  }
+  .step-num {
+    flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--green); color: #0a0a0a; font-weight: 700; font-size: 0.85rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-body { flex: 1; min-width: 0; }
+  .step-title { font-weight: 700; font-size: 0.92rem; color: var(--white); margin-bottom: 4px; }
+  .step-text { font-size: 0.8rem; color: var(--grey); line-height: 1.5; margin-bottom: 12px; }
+  .step-text b { color: var(--green); }
+  .step .btn { width: 100%; }
+  .step .btn + .btn { margin-top: 8px; }
+  .step-fallback { font-size: 0.72rem; color: var(--grey-dim); line-height: 1.5; margin-top: 10px; }
+  .step-fallback b { color: var(--grey); }
+
+  .site-foot { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:28px; font-family: var(--font-mono); font-size:0.68rem; color: var(--grey); }
+  .site-foot .dot { color: var(--green); }
+
+  .disclaimer {
+    text-align: center; font-size: 0.72rem; color: var(--grey-dim);
+    margin-top: 30px; line-height: 1.6; padding: 0 10px;
+  }
+
+  @media print {
+    body { background: #fff; color: #000; padding: 0; }
+    .badge, .btn, .pad-clear, .checkline input, .no-print { display: none !important; }
+    .card { background: #fff; border: 1px solid #ccc; }
+    .card-label, .clause h3 span, .wordmark .dot, h1 .accent, .signed-title { color: #4a7a00 !important; }
+    .wordmark { color: #000 !important; }
+    .clause p, .subhead, .signed-sub, .sig-meta, .field label { color: #333 !important; }
+    .clause .fill, .field input, h1, .wordmark, .signed-title { color: #000 !important; }
+    .field input, .field textarea { border: 1px solid #999; background: #fff !important; color: #000 !important; -webkit-text-fill-color:#000 !important; }
+  }
+
+  @media (max-width: 420px) {
+    .row2 { grid-template-columns: 1fr; }
+    .pages-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media print {
+    .pkg-option { background: #fff; border: 1px solid #999; }
+    .pkg-option.selected { border: 2px solid #4a7a00; }
+    .pkg-sub, .pkg-name, .pkg-monthly { color: #333 !important; }
+    .pkg-price { color: #4a7a00 !important; }
+    .plan { background: #fff !important; border: 1px solid #999 !important; box-shadow: none !important; break-inside: avoid; }
+    .plan:not(.selected) { display: none !important; }
+    .plan-name, .plan-price, .plan-time, .plan-cta { color: #000 !important; }
+    .plan-feats li, .plan-best, .plan-setup, .plan-monthly span { color: #333 !important; }
+    .plan-monthly, .plan-feats li::before { color: #4a7a00 !important; }
+    .plan-cta, .plan-gold .plan-cta { background: #fff !important; border: 1px solid #999 !important; }
+    .plan-badge { background: #fff !important; color: #000 !important; border: 1px solid #999; }
+    .form-panel.hide { display: block !important; }
+    .field select { background-color: #fff !important; color: #000 !important; border: 1px solid #999; }
+    .onboard-hint { display: none !important; }
+    .files-callout { display: none !important; }
+    .sigblock, .pad-wrap { display: none !important; }
+    .next-steps { display: none !important; }
+    .step-fallback { display: none !important; }
+    .signed-panel { margin-top: 24px; border-top: 2px solid #000; padding-top: 16px; }
+  }
+
+/* header: same behaviour as m1creativeweb.co.za */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:100;padding-top:env(safe-area-inset-top,0px);background:transparent;border-bottom:1px solid transparent;transition:background .35s ease,border-color .35s ease,backdrop-filter .35s ease}
+.hdr.scrolled{background:rgba(8,8,8,.62);border-bottom-color:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.hdr-spacer{height:calc(64px + env(safe-area-inset-top,0px))}
+.hdr-in{position:relative;display:flex;align-items:center;justify-content:space-between;height:64px;width:100%;max-width:1240px;margin:0 auto;padding:0 20px;transition:padding .45s cubic-bezier(.22,1,.36,1)}
+.hdr.scrolled .hdr-in{padding:0 48px}
+.hdr-logo{font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:1.2rem;line-height:1;letter-spacing:.03em;color:#fff;text-decoration:none;white-space:nowrap}
+.hdr-logo .dot{color:#c8ff3c}
+.hdr-links{display:none;gap:30px;position:absolute;left:50%;transform:translateX(-50%)}
+.hdr-links a{font:500 .82rem 'Inter',system-ui,sans-serif;color:#9a9a9f;text-decoration:none;transition:color .2s}
+.hdr-links a:hover{color:#fff}
+.hdr-cta{display:none;background:#fff;color:#000;font:700 .85rem 'Inter',system-ui,sans-serif;text-decoration:none;border-radius:99px;padding:11px 22px;box-shadow:0 0 24px rgba(255,255,255,.14)}
+.hdr-menu{display:flex;align-items:center;gap:12px;background:none;border:0;color:#fff;font:700 .85rem 'Inter',system-ui,sans-serif;letter-spacing:.14em;cursor:pointer;padding:10px 0;-webkit-tap-highlight-color:transparent}
+.hdr-menu .bars{position:relative;display:inline-block;width:20px;height:14px}
+.hdr-menu .bars i{position:absolute;left:0;width:20px;height:2px;background:#fff;transition:transform .3s ease,top .3s ease}
+.hdr-menu .bars i:first-child{top:3px}.hdr-menu .bars i:last-child{top:9px}
+.hdr.open .hdr-menu .bars i:first-child{top:6px;transform:rotate(45deg)}
+.hdr.open .hdr-menu .bars i:last-child{top:6px;transform:rotate(-45deg)}
+.hdr-drop{display:none;margin:6px 20px 0;max-width:calc(100% - 40px);background:rgba(12,12,12,.97);border:1px solid #1f1f1f;border-radius:22px;padding:12px 12px 14px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.hdr.open .hdr-drop{display:block;animation:hdrIn .3s ease}
+@keyframes hdrIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.hdr-drop a{display:block;padding:15px 18px;border-radius:14px;color:#f2f2f2;text-decoration:none;font:600 1.1rem 'Inter',system-ui,sans-serif;letter-spacing:-.01em;opacity:0}
+.hdr.open .hdr-drop a{animation:hdrItem .4s ease forwards}
+.hdr.open .hdr-drop a:nth-child(2){animation-delay:.05s}.hdr.open .hdr-drop a:nth-child(3){animation-delay:.1s}.hdr.open .hdr-drop a:nth-child(4){animation-delay:.15s}.hdr.open .hdr-drop a:nth-child(5){animation-delay:.2s}.hdr.open .hdr-drop a:nth-child(6){animation-delay:.25s}.hdr.open .hdr-drop a:nth-child(7){animation-delay:.3s}
+@keyframes hdrItem{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hdr-drop a.on{background:#1c1c1c;color:#c8ff3c}
+.hdr-drop a.go{margin-top:12px;background:#fff;color:#000;text-align:center;border-radius:99px;font-weight:700;font-size:1rem;box-shadow:0 0 28px rgba(255,255,255,.14)}
+@media(min-width:900px){.hdr-links,.hdr-cta{display:flex}.hdr-menu,.hdr-drop{display:none!important}}
+@media print{.hdr{position:static;background:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.hdr-spacer{display:none}.hdr-in{padding:0!important}.hdr-logo{color:#000!important}.hdr-logo .dot{color:#4a7a00!important}.hdr-menu,.hdr-drop,.hdr-links,.hdr-cta{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="hdr-logo" href="https://m1creativeweb.co.za" aria-label="M1CREATIVE home">M1CREATIVE<span class="dot">.</span></a>
+    <nav class="hdr-links" aria-label="Main">
+      <a href="https://m1creativeweb.co.za/#services">Services</a>
+      <a href="https://m1creativeweb.co.za/#work">Work</a>
+      <a href="https://m1creativeweb.co.za/#pricing">Pricing</a>
+      <a href="https://m1creativeweb.co.za/#about">About</a>
+      <a href="https://m1creativeweb.co.za/#faq">FAQ</a>
+    </nav>
+    <a class="hdr-cta" href="https://wa.me/27720733092" target="_blank" rel="noopener">Book a call</a>
+    <button class="hdr-menu" id="hdrBtn" type="button" aria-expanded="false" aria-controls="hdrDrop"><span id="hdrLbl">MENU</span> <span class="bars" aria-hidden="true"><i></i><i></i></span></button>
+  </div>
+  <nav class="hdr-drop" id="hdrDrop" aria-label="Menu">
+    <a class="on" href="https://m1creativeweb.co.za">Home</a>
+    <a href="https://m1creativeweb.co.za/#services">Services</a>
+    <a href="https://m1creativeweb.co.za/#work">Work</a>
+    <a href="https://m1creativeweb.co.za/#pricing">Pricing</a>
+    <a href="https://m1creativeweb.co.za/#about">About</a>
+    <a href="https://m1creativeweb.co.za/#faq">FAQ</a>
+    <a class="go" href="https://wa.me/27720733092" target="_blank" rel="noopener">Book a call</a>
+  </nav>
+</header>
+<div class="hdr-spacer"></div>
+  <div class="badge">WEB DESIGN · SOUTH AFRICA</div>
+
+  <h1>Website design &amp;<br>development <span class="accent">agreement.</span></h1>
+  <p class="subhead">Fill in your project details below, review the terms, and sign at the bottom.</p>
+
+  <div id="formPanel" class="form-panel">
+
+    <div class="card">
+      <div class="card-label">Client Details</div>
+      <div class="field">
+        <label for="clientName">Client / Business Name</label>
+        <input id="clientName" type="text" placeholder="e.g. Sunrise Bistro">
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="clientEmail">Email</label>
+          <input id="clientEmail" type="email" placeholder="you@business.com">
+        </div>
+        <div class="field">
+          <label for="clientPhone">Phone</label>
+          <input id="clientPhone" type="tel" placeholder="072 000 0000">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Package &amp; Project Details</div>
+      <div class="field">
+        <label>Select Package</label>
+        <div class="pkg-grid plans-grid" id="pkgGrid">
+          <button type="button" class="pkg-option plan plan-bronze" data-pkg="bronze">
+            <div class="plan-tier">BRONZE</div>
+            <div class="plan-name">Starter Presence</div>
+            <div class="plan-price"><span class="cur">R</span>3,499<span class="plan-setup"> setup</span></div>
+            <div class="plan-monthly">+ R699<span>/month</span></div>
+            <div class="plan-time">&#9201;&#65039; 3 to 5 Working Days</div>
+            <ul class="plan-feats">
+              <li>3-Page high-performance website (Home, About, Contact)</li>
+              <li>Fully mobile-responsive layout optimized for smartphones</li>
+              <li>One-click WhatsApp chat integration &amp; secure contact form</li>
+              <li>Core performance framework for fast page load speeds</li>
+              <li>Basic local SEO index submission to Google Search Console</li>
+              <li>Monthly security updates &amp; core platform maintenance</li>
+            </ul>
+            <div class="plan-best">Best for: Barbers, local salons, early-stage startups, and local tradesmen needing a clean digital footprint fast.</div>
+            <div class="plan-cta"><span class="cta-off">Choose Bronze</span><span class="cta-on">&#10003; Selected</span></div>
+          </button>
+          <button type="button" class="pkg-option plan plan-silver" data-pkg="silver">
+            <div class="plan-badge plan-badge-dim">STANDARD GROWTH</div>
+            <div class="plan-tier">SILVER</div>
+            <div class="plan-name">Growth Machine</div>
+            <div class="plan-price"><span class="cur">R</span>6,499<span class="plan-setup"> setup</span></div>
+            <div class="plan-monthly">+ R1,199<span>/month</span></div>
+            <div class="plan-time">&#9201;&#65039; 7 to 10 Working Days</div>
+            <ul class="plan-feats">
+              <li>Up to 6-Page custom branded website architecture</li>
+              <li>Premium user interface (UI/UX) layout tailored to your brand</li>
+              <li>Integrated online booking, calendar scheduling, or quote systems</li>
+              <li>Full Google Maps API &amp; Google Business Profile synchronization</li>
+              <li>On-page SEO setup targeting local regional search traffic</li>
+              <li>Monthly content updates (up to 2 hours of design changes)</li>
+              <li>Priority email and WhatsApp ticketing support</li>
+            </ul>
+            <div class="plan-best">Best for: Gyms, local restaurants, independent real estate agents, and established service providers.</div>
+            <div class="plan-cta"><span class="cta-off">Choose Silver</span><span class="cta-on">&#10003; Selected</span></div>
+          </button>
+          <button type="button" class="pkg-option plan plan-gold" data-pkg="gold">
+            <div class="plan-badge">&#128293; MOST POPULAR / MAXIMUM ROI</div>
+            <div class="plan-tier">GOLD</div>
+            <div class="plan-name">Premium Authority</div>
+            <div class="plan-price"><span class="cur">R</span>7,999<span class="plan-setup"> setup</span></div>
+            <div class="plan-monthly">+ R1,499<span>/month</span></div>
+            <div class="plan-time">&#9889; 5-Day Express Priority Track</div>
+            <ul class="plan-feats">
+              <li>Up to 15 custom pages built for deep industry authority</li>
+              <li>High-converting lead capture funnels &amp; landing page layers</li>
+              <li>Advanced speed optimization guaranteed to load under 1.5s</li>
+              <li>Complete competitor keyword mapping &amp; advanced SEO structure</li>
+              <li>Automated lead routing directly to your email or CRM software</li>
+              <li>Express priority delivery track bypassing our standard queue</li>
+              <li>Premium retainer coverage: Security backups, updates, and 4 hours of monthly design tweaks</li>
+              <li>24/7 Priority VIP support line</li>
+            </ul>
+            <div class="plan-best">Best for: Lawyers, medical clinics, engineering firms, and high-end home contractors looking to dominate competitors.</div>
+            <div class="plan-cta"><span class="cta-off">Choose Gold</span><span class="cta-on">&#10003; Selected</span></div>
+          </button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="projectDesc">Project Description</label>
+        <textarea id="projectDesc" placeholder="e.g. Custom 5-page website design and development, including homepage, menu, about, gallery and contact page.">Custom website design and development, including design, build, and pre-launch revisions as outlined below.</textarea>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="startDate">Start Date</label>
+          <input id="startDate" type="date">
+        </div>
+        <div class="field">
+          <label for="turnaround">Build Turnaround</label>
+          <input id="turnaround" type="text" placeholder="Set when you pick a package">
+        </div>
+      </div>
+      <div class="field">
+        <label for="revisions">Revision Rounds Included</label>
+        <input id="revisions" type="text" value="2">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Project Onboarding</div>
+
+      <div class="field">
+        <label for="industry">Industry / Niche</label>
+        <input id="industry" type="text" placeholder="e.g. Hair salon, Plumbing, Restaurant">
+      </div>
+
+      <div class="field">
+        <label>Pages Needed</label>
+        <div class="onboard-hint" id="pagesLimit" style="margin:0 0 8px;">Select a package above to see how many pages it includes.</div>
+        <div class="pkg-grid pages-grid" id="pagesGrid">
+          <button type="button" class="pkg-option page-option" data-page="Home">Home</button>
+          <button type="button" class="pkg-option page-option" data-page="About">About</button>
+          <button type="button" class="pkg-option page-option" data-page="Services">Services</button>
+          <button type="button" class="pkg-option page-option" data-page="Shop/Products">Shop</button>
+          <button type="button" class="pkg-option page-option" data-page="Gallery">Gallery</button>
+          <button type="button" class="pkg-option page-option" data-page="Blog">Blog</button>
+          <button type="button" class="pkg-option page-option" data-page="Contact">Contact</button>
+          <button type="button" class="pkg-option page-option" data-page="Other">Other</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="existingSite">Existing Website (if this is a redesign)</label>
+        <input id="existingSite" type="text" placeholder="Leave blank if this is a new site">
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="domainStatus">Domain Status</label>
+          <select id="domainStatus">
+            <option value="">Select...</option>
+            <option>Already have a domain</option>
+            <option>Need one registered</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="brandStatus">Branding Ready?</label>
+          <select id="brandStatus">
+            <option value="">Select...</option>
+            <option>Yes — logo &amp; colors ready</option>
+            <option>No — need branding help</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="brandColors">Brand Colors / Style Preference</label>
+        <input id="brandColors" type="text" placeholder="e.g. Black, gold, minimalist">
+      </div>
+
+      <div class="field">
+        <label for="filesLink">Content &amp; Files Link</label>
+        <input id="filesLink" type="text" placeholder="Google Drive, Dropbox or WeTransfer link to your logo, photos and content">
+      </div>
+      <div class="files-callout">
+        <div class="files-callout-title">No link yet? Send your files to us directly</div>
+        <div class="files-callout-text">We need your <b>logo files, photos and written content</b> to start building. After you sign, send them to us any of these ways:</div>
+        <a class="files-callout-link" href="mailto:create@m1creativeweb.co.za?subject=Logo%20and%20files%20for%20my%20website">&#9993;&nbsp; Email: create@m1creativeweb.co.za</a>
+        <a class="files-callout-link" href="https://wa.me/27720733092" target="_blank" rel="noopener">&#128172;&nbsp; WhatsApp: 072 073 3092</a>
+        <div class="files-callout-note">Your delivery countdown starts once we receive your content, so the sooner you send it, the sooner your site goes live.</div>
+      </div>
+
+      <div class="field">
+        <label for="socialLinks">Social Media Links</label>
+        <input id="socialLinks" type="text" placeholder="Instagram, Facebook, TikTok, etc.">
+      </div>
+
+      <div class="field">
+        <label for="extraNotes">Anything Else We Should Know?</label>
+        <textarea id="extraNotes" placeholder="Inspiration sites, must-have features, deadlines..."></textarea>
+      </div>
+
+    </div>
+
+    <div class="card">
+      <div class="card-label">Terms &amp; Conditions</div>
+
+      <div class="clause">
+        <h3><span>1.</span>Scope of Work</h3>
+        <p>M1Creative will deliver the following for <span class="fill" id="p1client">the Client</span>: <span class="fill" id="p1desc">custom website design and development, including design, build, and pre-launch revisions as outlined below.</span> Pages requested: <span class="fill" id="p1pages">—</span>. Package allowance: <span class="fill" id="p1limit">—</span>. Any work outside this scope will be quoted separately.</p>
+      </div>
+
+      <div class="clause">
+        <h3><span>2.</span>Timeline</h3>
+        <p>Estimated build turnaround for the selected package is <span class="fill" id="p2turn">—</span>. The delivery countdown begins once the deposit is confirmed and the Client has submitted their onboarding content and media assets, and not before the project start date (<span class="fill" id="p2start">—</span>). Delays caused by late content, feedback, or approvals from the Client will extend the timeline accordingly and are not the responsibility of M1Creative.</p>
+      </div>
+
+      <div class="clause">
+        <h3><span>3.</span>Payment Terms</h3>
+        <p>Selected package: <span class="fill" id="p3pkg">—</span>. Total setup fee: <span class="fill" id="p3fee">—</span>. Payment is split 50/50: a <span class="fill" id="p3dep">—</span> deposit is due before work begins — payable by card via Yoco immediately after signing below, to lock in the Client's build slot — and the remaining <span class="fill" id="p3dep2">—</span> is due via PayFast once the website has been built, tested and approved by the Client, before it is handed over or made live. In addition to the setup fee, this package includes a mandatory monthly hosting &amp; maintenance fee (see Clause 12), which begins once the site is launched.</p>
+      </div>
+
+      <div class="clause">
+        <h3><span>4.</span>Revisions</h3>
+        <p><span class="fill" id="p4rev">2</span> rounds of revisions are included in the project fee. Additional revision rounds, or changes requested after final sign-off, will be quoted and billed separately.</p>
+      </div>
+
+      <div class="clause">
+        <h3><span>5.</span>Client Responsibilities</h3>
+        <p>The Client agrees to provide all required content (text, images, logos, and other assets) and to give timely feedback at each review stage. Delays in providing these will extend the project timeline.</p>
+      </div>
+
+      <div class="clause">
+        <h3><span>6.</span>Ownership &amp; Intellectual Property</h3>
+        <p>All intellectual property, design files, and source code created for this project remain the property of M1Creative until the final 50% payment is received in full. Upon receipt of full and final payment, ownership of the completed website transfers to the Client. M1Creative retains the right to showcase the completed project in its portfolio and marketing materials, unless the Client requests otherwise in writing.</p>
+      </div>
+
+      <div class="clause">
+        <h3><span>7.</span>Hosting, Domain &amp; Third-Party Costs</h3>
+        <p>Domain and hosting are included for as long as the Client's monthly plan (Clause 12) remains active. Any paid plugins, stock assets, apps, or third-party services required for the project are not included in the project fee unless specifically listed above.</p>
+      </div>
+
+      <div class="clause">
+        <h3><span>8.</span>Cancellation</h3>
+        <p>Either party may cancel this agreement in writing. If the Client cancels before work begins, the deposit is treated as a reasonable administration and booking fee covering time and resources already committed, and is non-refundable to that extent. If work has already begun, any further work completed up to the point of cancellation will be invoiced pro-rata in addition to the deposit.</p>
+      </div>
+
+      <div class="clause">
+        <h3><span>9.</span>Confidentiality</h3>
+        <p>Both parties agree to keep confidential any non-public business information shared during the course of this project.</p>
+      </div>
+
+      <div class="clause">
+        <h3><span>10.</span>Protection of Personal Information</h3>
+        <p>M1Creative collects and processes the Client's name, email address, and phone number solely for the purpose of concluding and administering this agreement, in accordance with the Protection of Personal Information Act 4 of 2013 (POPIA). This information will not be used for any other purpose or shared with third parties without the Client's further consent, except where required to deliver the services described above.</p>
+      </div>
+
+      <div class="clause">
+        <h3><span>11.</span>Electronic Signature</h3>
+        <p>Both parties agree that the signature captured on this page, together with the typed name and the date and time recorded at signing, constitutes a valid and binding signature for the purposes of this agreement, in accordance with the Electronic Communications and Transactions Act 25 of 2002.</p>
+      </div>
+
+      <div class="clause">
+        <h3><span>12.</span>Ongoing Services &amp; Recurring Billing</h3>
+        <p>Every M1Creative package includes mandatory monthly hosting &amp; maintenance, billed in addition to the setup fee above at <span class="fill" id="p12monthly">—</span>/month for the Client's selected package. For this package the monthly fee covers: <span class="fill" id="p12incl">—</span>. This recurring fee is processed automatically via PayFast on 30-day billing cycles and begins once the website is launched. Billing operates on a 30-day rolling basis with no lock-in contract — the Client may cancel at any time in writing, effective at the end of the current 30-day billing cycle, with no cancellation penalties.</p>
+      </div>
+
+      <div class="clause">
+        <h3><span>13.</span>Governing Law</h3>
+        <p>This agreement is governed by the laws of the Republic of South Africa. This document represents the entire agreement between both parties and may only be amended in writing, signed by both parties.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Signature</div>
+
+      <label class="checkline">
+        <input type="checkbox" id="agreeCheck">
+        I, the Client named above, have read and agree to the terms of this Website Design &amp; Development Agreement.
+      </label>
+
+      <label class="checkline">
+        <input type="checkbox" id="popiaCheck">
+        I consent to M1Creative processing my personal information (name, email, phone) as described in Clause 10, in accordance with POPIA.
+      </label>
+
+      <div class="sigblock">
+        <div class="sig-group">
+          <label for="signerName">Full Name (printed)</label>
+          <input id="signerName" type="text" placeholder="Type your full name">
+        </div>
+        <div class="sig-group">
+          <label>Signature — draw below</label>
+          <div class="pad-wrap">
+            <canvas id="sigPad"></canvas>
+            <span class="pad-hint">Sign with your finger or mouse</span>
+            <button type="button" class="pad-clear" id="clearSig">CLEAR</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="signBtn" style="margin-top:20px;" disabled>Sign Agreement</button>
+    </div>
+  </div>
+
+  <div id="signedPanel" class="signed-panel">
+    <div class="card">
+      <div class="check-icon">
+        <svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="signed-title">Agreement Signed</div>
+      <div class="signed-sub" id="signedSummary"></div>
+
+      <div class="sig-preview">
+        <img id="sigImg" alt="Signature">
+        <div class="sig-meta" id="sigMetaText"></div>
+      </div>
+
+      <div class="next-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="step-title">Pay your deposit</div>
+            <div class="step-text">On the Yoco page that opens, type <span class="fill" id="stepRefName">your name</span> into the <b>Reference</b> field before paying — this is the only way M1Creative can tell who the payment is from.</div>
+            <a class="btn btn-primary" id="payBtn" href="#" target="_blank" rel="noopener">Pay 50% Deposit via Yoco</a>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-title">Send your signed copy — required</div>
+            <div class="step-text">A payment alone doesn't tell M1Creative your project details. Tap below, then <b>save the PDF first</b> and attach it before hitting send in your email app.</div>
+            <button class="btn btn-secondary" id="printBtn">1. Download / Print Signed Copy</button>
+            <a class="btn btn-secondary" id="emailBtn" href="#" target="_blank" rel="noopener">2. Open Email &amp; Send to M1Creative</a>
+            <button class="btn btn-secondary" id="copyBtn">3. Or Copy Details to Paste Anywhere</button>
+            <div class="step-fallback">Buttons not opening anything? Email <b>create@m1creativeweb.co.za</b> directly, or use Copy above and paste into WhatsApp.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="disclaimer no-print">This is a general-purpose service agreement template provided for convenience and does not constitute legal advice. For large or complex projects, consider having it reviewed by a legal professional. Signed by Michael James trading as M1Creative — create@m1creativeweb.co.za · 072 073 3092.</p>
+  <div class="site-foot no-print"><span>M1CREATIVE<span class="dot">.</span> © 2026</span><span>create@m1creativeweb.co.za · 072 073 3092</span></div>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+
+  const PACKAGES = {
+    bronze: { label: 'Bronze — Starter Presence', price: 3499, deposit: 1749.50, monthly: 699, link: 'https://pay.yoco.com/r/K5Gyky',
+      turnaround: '3 to 5 working days', limit: 'a 3-page website (Home, About, Contact)',
+      incl: 'monthly security updates and core platform maintenance' },
+    silver: { label: 'Silver — Growth Machine', price: 6499, deposit: 3249.50, monthly: 1199, link: 'https://pay.yoco.com/r/9DMQ9E',
+      turnaround: '7 to 10 working days', limit: 'up to 6 pages',
+      incl: 'monthly content updates (up to 2 hours of design changes) and priority email and WhatsApp ticketing support' },
+    gold:   { label: 'Gold — Premium Authority', price: 7999, deposit: 3999.50, monthly: 1499, link: 'https://pay.yoco.com/r/3aok1P',
+      turnaround: '5-day express priority track', limit: 'up to 15 custom pages',
+      incl: 'security backups, updates, 4 hours of monthly design tweaks and 24/7 priority VIP support' }
+  };
+  let selectedPkg = null;
+
+  function zar(n) {
+    return 'R' + n.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  document.querySelectorAll('#pkgGrid .pkg-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#pkgGrid .pkg-option').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedPkg = btn.dataset.pkg;
+      $('turnaround').value = PACKAGES[selectedPkg].turnaround;
+      $('pagesLimit').textContent = 'Your package includes ' + PACKAGES[selectedPkg].limit + '.';
+      syncFill();
+      checkReady();
+    });
+  });
+
+  const selectedPages = new Set();
+  document.querySelectorAll('#pagesGrid .page-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const page = btn.dataset.page;
+      if (selectedPages.has(page)) {
+        selectedPages.delete(page);
+        btn.classList.remove('selected');
+      } else {
+        selectedPages.add(page);
+        btn.classList.add('selected');
+      }
+      syncFill();
+    });
+  });
+
+  // live-fill contract text from form fields
+  function syncFill() {
+    $('p1client').textContent = $('clientName').value.trim() || 'the Client';
+    $('p1desc').textContent = $('projectDesc').value.trim() || 'custom website design and development';
+    $('p1pages').textContent = selectedPages.size ? Array.from(selectedPages).join(', ') : '—';
+    $('p2turn').textContent = $('turnaround').value.trim() || '—';
+    $('p2start').textContent = $('startDate').value ? formatDate($('startDate').value) : '—';
+    $('p4rev').textContent = $('revisions').value.trim() || '2';
+
+    if (selectedPkg) {
+      const pkg = PACKAGES[selectedPkg];
+      $('p3pkg').textContent = pkg.label;
+      $('p3fee').textContent = zar(pkg.price);
+      $('p3dep').textContent = zar(pkg.deposit);
+      $('p3dep2').textContent = zar(pkg.price - pkg.deposit);
+      $('p12monthly').textContent = zar(pkg.monthly);
+      $('p12incl').textContent = pkg.incl;
+      $('p1limit').textContent = pkg.limit;
+    } else {
+      $('p3pkg').textContent = '—';
+      $('p3fee').textContent = '—';
+      $('p3dep').textContent = '—';
+      $('p3dep2').textContent = '—';
+      $('p12monthly').textContent = '—';
+      $('p12incl').textContent = '—';
+      $('p1limit').textContent = '—';
+    }
+  }
+  function formatDate(iso) {
+    const d = new Date(iso + 'T00:00:00');
+    return d.toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  ['clientName','projectDesc','turnaround','startDate','revisions'].forEach(id => {
+    $(id).addEventListener('input', syncFill);
+  });
+  syncFill();
+
+  // signature pad
+  const canvas = $('sigPad');
+  const ctx = canvas.getContext('2d');
+  function resizeCanvas() {
+    const ratio = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * ratio;
+    canvas.height = rect.height * ratio;
+    ctx.scale(ratio, ratio);
+    ctx.strokeStyle = '#c8ff3c';
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+  }
+  resizeCanvas();
+  window.addEventListener('resize', () => {
+    const data = canvas.toDataURL();
+    resizeCanvas();
+    const img = new Image();
+    img.onload = () => ctx.drawImage(img, 0, 0, canvas.width / (window.devicePixelRatio||1), canvas.height / (window.devicePixelRatio||1));
+    img.src = data;
+  });
+
+  let drawing = false, hasSig = false;
+  function pos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return { x: t.clientX - rect.left, y: t.clientY - rect.top };
+  }
+  function start(e) { drawing = true; hasSig = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); checkReady(); e.preventDefault(); }
+  function move(e) { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); }
+  function end() { drawing = false; }
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', end);
+  canvas.addEventListener('touchstart', start, { passive: false });
+  canvas.addEventListener('touchmove', move, { passive: false });
+  canvas.addEventListener('touchend', end);
+
+  $('clearSig').addEventListener('click', () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    hasSig = false;
+    checkReady();
+  });
+
+  function checkReady() {
+    const ready = $('agreeCheck').checked && $('popiaCheck').checked && $('signerName').value.trim().length > 1 && $('clientName').value.trim().length > 0 && hasSig && selectedPkg;
+    $('signBtn').disabled = !ready;
+  }
+  ['agreeCheck', 'popiaCheck'].forEach(id => $(id).addEventListener('change', checkReady));
+  $('signerName').addEventListener('input', checkReady);
+  $('clientName').addEventListener('input', checkReady);
+  canvas.addEventListener('mouseup', checkReady);
+  canvas.addEventListener('touchend', checkReady);
+
+  $('signBtn').addEventListener('click', () => {
+    syncFill();
+    const inputs = document.querySelectorAll('#formPanel input, #formPanel textarea, #formPanel select');
+    inputs.forEach(i => i.disabled = true);
+    document.querySelectorAll('#pkgGrid .pkg-option, #pagesGrid .page-option').forEach(b => b.disabled = true);
+
+    const sigData = canvas.toDataURL('image/png');
+    const now = new Date();
+    const signedDate = now.toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric' });
+    const signedTime = now.toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit' });
+
+    const pkg = PACKAGES[selectedPkg];
+
+    $('signedSummary').textContent = ($('clientName').value.trim() || 'Client') + ' — ' + pkg.label + ' (' + zar(pkg.price) + ')';
+    $('stepRefName').textContent = $('clientName').value.trim() || 'your name';
+    $('sigImg').src = sigData;
+    $('sigMetaText').textContent = 'Signed by ' + $('signerName').value.trim() + ' on ' + signedDate + ' at ' + signedTime;
+
+    $('payBtn').href = pkg.link;
+    $('payBtn').textContent = 'Pay 50% Deposit via Yoco — ' + zar(pkg.deposit);
+
+    document.getElementById('formPanel').classList.add('hide');
+    document.getElementById('signedPanel').classList.add('show');
+
+    const summaryText =
+      'Hi Michael,\n\nHere are my signed M1Creative agreement details.\n\n' +
+      'Client: ' + $('clientName').value.trim() + '\n' +
+      'Email: ' + $('clientEmail').value.trim() + '\n' +
+      'Phone: ' + $('clientPhone').value.trim() + '\n' +
+      'Package: ' + pkg.label + '\n' +
+      'Industry: ' + ($('industry').value.trim() || '—') + '\n' +
+      'Pages needed: ' + (selectedPages.size ? Array.from(selectedPages).join(', ') : '—') + '\n' +
+      'Existing site: ' + ($('existingSite').value.trim() || '—') + '\n' +
+      'Domain status: ' + ($('domainStatus').value || '—') + '\n' +
+      'Branding ready: ' + ($('brandStatus').value || '—') + '\n' +
+      'Brand colors/style: ' + ($('brandColors').value.trim() || '—') + '\n' +
+      'Files link: ' + ($('filesLink').value.trim() || '—') + '\n' +
+      'Social links: ' + ($('socialLinks').value.trim() || '—') + '\n' +
+      'Notes: ' + ($('extraNotes').value.trim() || '—') + '\n' +
+      'Signed by: ' + $('signerName').value.trim() + '\n' +
+      'Date: ' + signedDate + '\n\n' +
+      '(Signed PDF attached separately — if attaching isn\'t possible, this text covers all the details.)';
+
+    const subject = encodeURIComponent('Signed Agreement — ' + ($('clientName').value.trim() || 'Client'));
+    $('emailBtn').href = 'mailto:create@m1creativeweb.co.za?subject=' + subject + '&body=' + encodeURIComponent(summaryText);
+
+    $('copyBtn').addEventListener('click', () => {
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = summaryText;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summaryText).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+      $('copyBtn').textContent = 'Copied — paste it into WhatsApp or email';
+      setTimeout(() => { $('copyBtn').textContent = '3. Or Copy Details to Paste Anywhere'; }, 3000);
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  $('printBtn').addEventListener('click', () => {
+    try {
+      window.print();
+    } catch (e) {
+      alert('Your browser blocked the print dialog. Open your browser menu and choose "Print" or "Share" instead.');
+    }
+  });
+</script>
+<script>
+(function(){var h=document.getElementById('hdr'),b=document.getElementById('hdrBtn');
+function s(){var y=window.scrollY||document.documentElement.scrollTop;h.classList.toggle('scrolled',y>24)}
+function c(){h.classList.remove('open');b.setAttribute('aria-expanded','false')}
+addEventListener('scroll',s,{passive:true});s();
+b.addEventListener('click',function(e){e.stopPropagation();var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+document.addEventListener('click',function(e){if(!h.contains(e.target))c()});
+})();
+</script>
+</body>
+</html>

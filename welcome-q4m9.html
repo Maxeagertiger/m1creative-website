@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Welcome to M1CREATIVE.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='8' y='42' font-family='Arial' font-weight='700' font-size='28' fill='%23fff'%3EM1%3C/text%3E%3Ccircle cx='51' cy='39' r='4' fill='%23c8ff3c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--panel:#0b0b0b;--line:rgba(255,255,255,.045);--bd:#1d1d1d;--tx:#f2f2f2;--mut:#8f8f94;--lime:#c8ff3c;--glow:rgba(200,255,60,.22);--mono:'Inter',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+background-size:80px 80px;background-attachment:fixed}
+.wrap{max-width:640px;margin:0 auto;padding:22px 20px 60px}
+.logo{font-weight:600;font-size:1.2rem;line-height:1;letter-spacing:.01em;color:#fff;display:inline-block}.logo i{color:var(--lime);font-style:normal}
+.pill{display:block;text-align:left;color:var(--lime);font-family:var(--mono);font-weight:700;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;margin:56px 0 18px}
+h1,h2{font-weight:700;letter-spacing:-.04em}
+h1{font-size:clamp(2.4rem,11vw,3.5rem);line-height:1.04;text-align:left;margin:0 0 20px}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--lime);font-size:1.1em;letter-spacing:0}
+h2{font-size:1.8rem;line-height:1.12;margin:0 0 8px}
+.lead{text-align:left;color:var(--mut);font-size:1.05rem;margin:0 0 26px}
+p{color:var(--mut);margin:0 0 14px}
+.card{background:var(--panel);border:1px solid var(--bd);border-radius:22px;padding:24px 20px;margin-top:22px}
+.facts{display:grid;gap:10px;text-align:center;font-size:1.05rem}
+.facts b{color:var(--lime);font-weight:600}
+.tag{font-weight:700;font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+.step{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--bd)}
+.step:first-of-type{border-top:0}
+.n{flex:0 0 auto;width:40px;height:40px;border-radius:12px;font-family:var(--mono);background:var(--lime);color:#000;font-weight:700;display:grid;place-items:center}
+.step h3{margin:0 0 3px;font-size:1.02rem}.step p{margin:0;font-size:.93rem}
+.note{border:1px dashed rgba(200,255,60,.35);border-radius:16px;padding:14px 16px;font-size:.9rem;color:var(--mut);margin-top:6px}
+.note b{color:var(--lime)}
+label.l{display:block;font-size:.83rem;font-weight:500;margin:20px 0 7px}
+label.l small{color:var(--mut);font-weight:400}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;background:#050505;border:1px solid #262626;border-radius:14px;color:var(--tx);padding:14px 16px;font:inherit;font-size:16px}
+textarea{min-height:96px;resize:vertical}
+::placeholder{color:#5d6057}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--lime);box-shadow:0 0 0 3px var(--glow)}
+.sec{font-weight:700;font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);margin:34px 0 -6px;padding-top:22px;border-top:1px solid var(--bd)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:10px 16px;border:1px solid #262626;border-radius:99px;font-size:.88rem;color:var(--mut);background:#050505;transition:.15s}
+.chips input:checked+span{border-color:var(--lime);background:var(--lime);color:#000;font-weight:600}
+.chips input:focus-visible+span{box-shadow:0 0 0 3px var(--glow)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.btns{display:grid;gap:12px;margin-top:30px}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:.95rem;padding:18px 14px;border-radius:99px;cursor:pointer;border:1px solid var(--lime)}
+.btn.p{background:#fff;color:#000;border-color:#fff;box-shadow:0 0 34px rgba(255,255,255,.16)}
+.btn.s{background:#0f0f0f;border-color:#2a2a2a;color:var(--tx)}
+.btn:active{transform:scale(.98)}
+#err{display:none;color:#ff7a7a;font-size:.88rem;margin-top:16px;text-align:center}
+.hint{font-size:.78rem;text-align:center;margin:16px 0 0}
+.foot{text-align:center;font-size:.78rem;color:var(--mut);margin-top:36px}
+.foot a{color:var(--lime);text-decoration:none}
+
+/* header: same behaviour as m1creativeweb.co.za */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:100;padding-top:env(safe-area-inset-top,0px);background:transparent;border-bottom:1px solid transparent;transition:background .35s ease,border-color .35s ease,backdrop-filter .35s ease}
+.hdr.scrolled{background:rgba(8,8,8,.62);border-bottom-color:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.hdr-spacer{height:calc(64px + env(safe-area-inset-top,0px))}
+.hdr-in{position:relative;display:flex;align-items:center;justify-content:space-between;height:64px;width:100%;max-width:1240px;margin:0 auto;padding:0 20px;transition:padding .45s cubic-bezier(.22,1,.36,1)}
+.hdr.scrolled .hdr-in{padding:0 48px}
+.hdr-logo{font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:1.2rem;line-height:1;letter-spacing:.03em;color:#fff;text-decoration:none;white-space:nowrap}
+.hdr-logo .dot{color:#c8ff3c}
+.hdr-links{display:none;gap:30px;position:absolute;left:50%;transform:translateX(-50%)}
+.hdr-links a{font:500 .82rem 'Inter',system-ui,sans-serif;color:#9a9a9f;text-decoration:none;transition:color .2s}
+.hdr-links a:hover{color:#fff}
+.hdr-cta{display:none;background:#fff;color:#000;font:700 .85rem 'Inter',system-ui,sans-serif;text-decoration:none;border-radius:99px;padding:11px 22px;box-shadow:0 0 24px rgba(255,255,255,.14)}
+.hdr-menu{display:flex;align-items:center;gap:12px;background:none;border:0;color:#fff;font:700 .85rem 'Inter',system-ui,sans-serif;letter-spacing:.14em;cursor:pointer;padding:10px 0;-webkit-tap-highlight-color:transparent}
+.hdr-menu .bars{position:relative;display:inline-block;width:20px;height:14px}
+.hdr-menu .bars i{position:absolute;left:0;width:20px;height:2px;background:#fff;transition:transform .3s ease,top .3s ease}
+.hdr-menu .bars i:first-child{top:3px}.hdr-menu .bars i:last-child{top:9px}
+.hdr.open .hdr-menu .bars i:first-child{top:6px;transform:rotate(45deg)}
+.hdr.open .hdr-menu .bars i:last-child{top:6px;transform:rotate(-45deg)}
+.hdr-drop{display:none;margin:6px 20px 0;max-width:calc(100% - 40px);background:rgba(12,12,12,.97);border:1px solid #1f1f1f;border-radius:22px;padding:12px 12px 14px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.hdr.open .hdr-drop{display:block;animation:hdrIn .3s ease}
+@keyframes hdrIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.hdr-drop a{display:block;padding:15px 18px;border-radius:14px;color:#f2f2f2;text-decoration:none;font:600 1.1rem 'Inter',system-ui,sans-serif;letter-spacing:-.01em;opacity:0}
+.hdr.open .hdr-drop a{animation:hdrItem .4s ease forwards}
+.hdr.open .hdr-drop a:nth-child(2){animation-delay:.05s}.hdr.open .hdr-drop a:nth-child(3){animation-delay:.1s}.hdr.open .hdr-drop a:nth-child(4){animation-delay:.15s}.hdr.open .hdr-drop a:nth-child(5){animation-delay:.2s}.hdr.open .hdr-drop a:nth-child(6){animation-delay:.25s}.hdr.open .hdr-drop a:nth-child(7){animation-delay:.3s}
+@keyframes hdrItem{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hdr-drop a.on{background:#1c1c1c;color:#c8ff3c}
+.hdr-drop a.go{margin-top:12px;background:#fff;color:#000;text-align:center;border-radius:99px;font-weight:700;font-size:1rem;box-shadow:0 0 28px rgba(255,255,255,.14)}
+@media(min-width:900px){.hdr-links,.hdr-cta{display:flex}.hdr-menu,.hdr-drop{display:none!important}}
+@media print{.hdr{position:static;background:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.hdr-spacer{display:none}.hdr-in{padding:0!important}.hdr-logo{color:#000!important}.hdr-logo .dot{color:#4a7a00!important}.hdr-menu,.hdr-drop,.hdr-links,.hdr-cta{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="hdr-logo" href="https://m1creativeweb.co.za" aria-label="M1CREATIVE home">M1CREATIVE<span class="dot">.</span></a>
+    <nav class="hdr-links" aria-label="Main">
+      <a href="https://m1creativeweb.co.za/#services">Services</a>
+      <a href="https://m1creativeweb.co.za/#work">Work</a>
+      <a href="https://m1creativeweb.co.za/#pricing">Pricing</a>
+      <a href="https://m1creativeweb.co.za/#about">About</a>
+      <a href="https://m1creativeweb.co.za/#faq">FAQ</a>
+    </nav>
+    <a class="hdr-cta" href="https://wa.me/27720733092" target="_blank" rel="noopener">Book a call</a>
+    <button class="hdr-menu" id="hdrBtn" type="button" aria-expanded="false" aria-controls="hdrDrop"><span id="hdrLbl">MENU</span> <span class="bars" aria-hidden="true"><i></i><i></i></span></button>
+  </div>
+  <nav class="hdr-drop" id="hdrDrop" aria-label="Menu">
+    <a class="on" href="https://m1creativeweb.co.za">Home</a>
+    <a href="https://m1creativeweb.co.za/#services">Services</a>
+    <a href="https://m1creativeweb.co.za/#work">Work</a>
+    <a href="https://m1creativeweb.co.za/#pricing">Pricing</a>
+    <a href="https://m1creativeweb.co.za/#about">About</a>
+    <a href="https://m1creativeweb.co.za/#faq">FAQ</a>
+    <a class="go" href="https://wa.me/27720733092" target="_blank" rel="noopener">Book a call</a>
+  </nav>
+</header>
+<div class="hdr-spacer"></div>
+<span class="pill">&#10003; Deposit confirmed</span>
+<h1>Welcome aboard.<br><em>Let&rsquo;s build.</em></h1>
+<p class="lead">Thank you for trusting me with your website. Your deposit and business details are in, so we&rsquo;re officially underway. You&rsquo;ll work directly with me, from now until launch day.</p>
+
+<div class="card facts">
+<div><b>5&ndash;10 Day</b> Build Turnaround</div>
+<div><b>24hr</b> Response Guarantee</div>
+<div><b>1-on-1</b> Direct With Michael</div>
+</div>
+
+<div class="card">
+<div class="tag">What happens next</div>
+<h2>Your project, <em>step by step</em></h2>
+<div class="step"><div class="n">1</div><div><h3>Deposit &amp; details received</h3><p>I have your deposit, logo and business details, so there&rsquo;s nothing more you need to send right now. If you think of anything extra, just message me.</p></div></div>
+<div class="step"><div class="n">2</div><div><h3>I plan &amp; confirm</h3><p>I go through everything you&rsquo;ve sent and, within 24 hours, message you to confirm the plan and agree on a launch date.</p></div></div>
+<div class="step"><div class="n">3</div><div><h3>I design &amp; build</h3><p>Your custom site, with no templates. I&rsquo;ll keep you updated and share it for your review when it&rsquo;s ready. Send feedback as one clear list and I&rsquo;ll turn it around fast.</p></div></div>
+<div class="step"><div class="n">4</div><div><h3>Final payment &amp; launch</h3><p>Once you&rsquo;re happy, the final 50% is paid via PayFast and I take your site live. Monthly hosting and maintenance also run on PayFast, with 30-day rolling cancellation and no lock-in.</p></div></div>
+<div class="note"><b>Quick tip:</b> the faster you reply when I share updates or ask a question, the faster you launch. Message me any time on WhatsApp and I&rsquo;ll reply within 24 hours.</div>
+</div>
+
+<div class="card" style="text-align:center">
+<div class="tag">Get in touch</div>
+<h2>Questions? <em>Message me.</em></h2>
+<p>I&rsquo;m a message away and always reply within 24 hours.</p>
+<div class="btns">
+<a class="btn p" href="https://wa.me/27720733092?text=Hi%20Michael%2C%20" target="_blank" rel="noopener">Message me on WhatsApp</a>
+<a class="btn s" href="mailto:create@m1creativeweb.co.za">Send me an email</a>
+</div>
+</div>
+
+<div class="foot">
+<div style="font-weight:700;font-size:1.2rem;color:#fff">M1CREATIVE<span style="color:var(--lime)">.</span></div>
+<p style="margin:8px 0 0"><a href="https://m1creativeweb.co.za">m1creativeweb.co.za</a> &middot; <a href="mailto:create@m1creativeweb.co.za">create@m1creativeweb.co.za</a> &middot; <a href="tel:0720733092">072 073 3092</a></p>
+</div>
+</div>
+
+<script>
+(function(){var h=document.getElementById('hdr'),b=document.getElementById('hdrBtn');
+function s(){var y=window.scrollY||document.documentElement.scrollTop;h.classList.toggle('scrolled',y>24)}
+function c(){h.classList.remove('open');b.setAttribute('aria-expanded','false')}
+addEventListener('scroll',s,{passive:true});s();
+b.addEventListener('click',function(e){e.stopPropagation();var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+document.addEventListener('click',function(e){if(!h.contains(e.target))c()});
+})();
+</script>
+</body>
+</html>
