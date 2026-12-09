@@ -78,3 +78,8 @@ alter table public.rate_limits enable row level security;
 revoke all on table public.clients from anon, authenticated;
 revoke all on table public.updates from anon, authenticated;
 revoke all on table public.rate_limits from anon, authenticated;
+
+-- Explicitly grant full access to service_role (used only by server-side /api functions)
+grant all on table public.clients to service_role;
+grant all on table public.updates to service_role;
+grant all on table public.rate_limits to service_role;
